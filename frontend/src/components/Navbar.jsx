@@ -78,8 +78,8 @@ const Navbar = () => {
 
             {isAdmin && (
               <NavLink to="/admin" className={navLinkClasses}>
-                <span className="flex items-center gap-1.5 text-indigo-700 font-semibold bg-indigo-50/70 px-2 py-1 rounded-md">
-                  <LayoutDashboard className="w-4 h-4 text-indigo-600" />
+                <span className="flex items-center gap-1.5 text-indigo-700 dark:text-indigo-300 font-semibold bg-indigo-50/70 dark:bg-indigo-950/70 px-2.5 py-1 rounded-md border border-indigo-100 dark:border-indigo-900/50">
+                  <LayoutDashboard className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                   Admin Panel
                 </span>
               </NavLink>

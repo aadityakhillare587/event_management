@@ -343,17 +343,17 @@ const AdminDashboard = () => {
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8 text-gray-900 dark:text-gray-100">
       {/* Dashboard Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-gray-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-gray-200 dark:border-gray-800">
         <div>
-          <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-700 mb-2">
+          <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/50 dark:border-indigo-800/40 mb-2">
             Administrator Center
           </span>
-          <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">
+          <h1 className="text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">
             Admin Dashboard
           </h1>
-          <p className="text-gray-500 text-sm mt-1">
+          <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">
             Real-time analytics, event coordination, ticket transactions, and user controls
           </p>
         </div>
@@ -361,7 +361,7 @@ const AdminDashboard = () => {
         <div className="flex items-center gap-3">
           <button
             onClick={fetchAllData}
-            className="p-2.5 rounded-xl border border-gray-200 text-gray-600 hover:text-indigo-600 hover:bg-gray-50 transition-colors flex items-center gap-1.5 text-xs font-semibold"
+            className="p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors flex items-center gap-1.5 text-xs font-semibold"
             title="Refresh dashboard data"
           >
             <RefreshCw className="w-4 h-4" />
@@ -369,7 +369,7 @@ const AdminDashboard = () => {
           </button>
           <button
             onClick={openCreateModal}
-            className="px-4 py-2.5 rounded-xl font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-200 transition-all flex items-center gap-2 text-sm"
+            className="px-4 py-2.5 rounded-xl font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-200 dark:shadow-indigo-950 transition-all flex items-center gap-2 text-sm"
           >
             <Plus className="w-4 h-4" />
             <span>Create New Event</span>
@@ -380,16 +380,17 @@ const AdminDashboard = () => {
       {/* Global Toast Feedback */}
       {feedback && (
         <div
-          className={`p-4 rounded-2xl text-sm flex items-center justify-between border ${feedback.type === 'success'
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-              : 'bg-red-50 border-red-200 text-red-800'
-            }`}
+          className={`p-4 rounded-2xl text-sm flex items-center justify-between border ${
+            feedback.type === 'success'
+              ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
+              : 'bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-800 text-red-800 dark:text-red-300'
+          }`}
         >
           <div className="flex items-center gap-2">
             {feedback.type === 'success' ? (
-              <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0" />
+              <CheckCircle className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
             ) : (
-              <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
+              <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0" />
             )}
             <span className="font-medium">{feedback.message}</span>
           </div>
@@ -405,91 +406,92 @@ const AdminDashboard = () => {
       {/* 4 Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {/* Total Users */}
-        <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
+        <div className="bg-white dark:bg-gray-850 dark:bg-gray-800 p-6 rounded-3xl border border-gray-100 dark:border-gray-700/60 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
           <div>
-            <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+            <p className="text-xs font-bold text-gray-400 dark:text-gray-400 uppercase tracking-wider">
               Total Users
             </p>
-            <h3 className="text-3xl font-extrabold text-gray-900 mt-1">
+            <h3 className="text-3xl font-extrabold text-gray-900 dark:text-white mt-1">
               {stats.totalUsers}
             </h3>
-            <span className="text-xs text-indigo-600 font-semibold mt-1 inline-block">
+            <span className="text-xs text-indigo-600 dark:text-indigo-400 font-semibold mt-1 inline-block">
               Registered Accounts
             </span>
           </div>
-          <div className="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+          <div className="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
             <Users className="w-7 h-7" />
           </div>
         </div>
 
         {/* Total Events */}
-        <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
+        <div className="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-100 dark:border-gray-700/60 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
           <div>
-            <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+            <p className="text-xs font-bold text-gray-400 dark:text-gray-400 uppercase tracking-wider">
               Total Events
             </p>
-            <h3 className="text-3xl font-extrabold text-gray-900 mt-1">
+            <h3 className="text-3xl font-extrabold text-gray-900 dark:text-white mt-1">
               {stats.totalEvents}
             </h3>
-            <span className="text-xs text-amber-600 font-semibold mt-1 inline-block">
+            <span className="text-xs text-amber-600 dark:text-amber-400 font-semibold mt-1 inline-block">
               Active Listings
             </span>
           </div>
-          <div className="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
+          <div className="w-14 h-14 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
             <Calendar className="w-7 h-7" />
           </div>
         </div>
 
         {/* Total Bookings */}
-        <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
+        <div className="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-100 dark:border-gray-700/60 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
           <div>
-            <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+            <p className="text-xs font-bold text-gray-400 dark:text-gray-400 uppercase tracking-wider">
               Total Bookings
             </p>
-            <h3 className="text-3xl font-extrabold text-gray-900 mt-1">
+            <h3 className="text-3xl font-extrabold text-gray-900 dark:text-white mt-1">
               {stats.totalBookings}
             </h3>
-            <span className="text-xs text-emerald-600 font-semibold mt-1 inline-block">
+            <span className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-1 inline-block">
               Confirmed Reservations
             </span>
           </div>
-          <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+          <div className="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
             <Ticket className="w-7 h-7" />
           </div>
         </div>
 
         {/* Total Revenue */}
-        <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
+        <div className="bg-white dark:bg-gray-800 p-6 rounded-3xl border border-gray-100 dark:border-gray-700/60 shadow-sm flex items-center justify-between hover:shadow-md transition-shadow">
           <div>
-            <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+            <p className="text-xs font-bold text-gray-400 dark:text-gray-400 uppercase tracking-wider">
               Total Revenue
             </p>
-            <h3 className="text-3xl font-extrabold text-gray-900 mt-1">
+            <h3 className="text-3xl font-extrabold text-gray-900 dark:text-white mt-1">
               ₹{stats.totalRevenue.toLocaleString()}
             </h3>
-            <span className="text-xs text-purple-600 font-semibold mt-1 inline-block">
+            <span className="text-xs text-purple-600 dark:text-purple-400 font-semibold mt-1 inline-block">
               Gross Ticket Sales
             </span>
           </div>
-          <div className="w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center">
+          <div className="w-14 h-14 rounded-2xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center">
             <IndianRupee className="w-7 h-7" />
           </div>
         </div>
       </div>
 
       {/* Tabs Navigation & Search Bar */}
-      <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         {/* Tab Buttons */}
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => {
               setActiveTab('events');
               setSearchFilter('');
             }}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 ${activeTab === 'events'
+            className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 ${
+              activeTab === 'events'
                 ? 'bg-indigo-600 text-white shadow-sm'
-                : 'text-gray-600 hover:bg-gray-100'
-              }`}
+                : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/60'
+            }`}
           >
             <Calendar className="w-4 h-4" />
             <span>Manage Events ({events.length})</span>
@@ -500,10 +502,11 @@ const AdminDashboard = () => {
               setActiveTab('bookings');
               setSearchFilter('');
             }}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 ${activeTab === 'bookings'
+            className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 ${
+              activeTab === 'bookings'
                 ? 'bg-indigo-600 text-white shadow-sm'
-                : 'text-gray-600 hover:bg-gray-100'
-              }`}
+                : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/60'
+            }`}
           >
             <Ticket className="w-4 h-4" />
             <span>Manage Bookings ({bookings.length})</span>
@@ -514,10 +517,11 @@ const AdminDashboard = () => {
               setActiveTab('users');
               setSearchFilter('');
             }}
-            className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 ${activeTab === 'users'
+            className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 ${
+              activeTab === 'users'
                 ? 'bg-indigo-600 text-white shadow-sm'
-                : 'text-gray-600 hover:bg-gray-100'
-              }`}
+                : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700/60'
+            }`}
           >
             <Users className="w-4 h-4" />
             <span>Manage Users ({users.length})</span>
@@ -534,24 +538,24 @@ const AdminDashboard = () => {
             value={searchFilter}
             onChange={(e) => setSearchFilter(e.target.value)}
             placeholder={`Filter ${activeTab}...`}
-            className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none"
+            className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-950 outline-none"
           />
         </div>
       </div>
 
       {/* Tab 1: Event Management */}
       {activeTab === 'events' && (
-        <div className="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">
-          <div className="p-6 border-b border-gray-100 flex items-center justify-between">
+        <div className="bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
+          <div className="p-6 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
             <div>
-              <h2 className="text-xl font-bold text-gray-900">Event Catalog</h2>
-              <p className="text-xs text-gray-500 mt-0.5">
+              <h2 className="text-xl font-bold text-gray-900 dark:text-white">Event Catalog</h2>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                 Add, modify details, adjust seat capacity, or archive events
               </p>
             </div>
             <button
               onClick={openCreateModal}
-              className="px-4 py-2 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-xl transition-colors flex items-center gap-1.5"
+              className="px-4 py-2 text-xs font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 rounded-xl transition-colors flex items-center gap-1.5"
             >
               <Plus className="w-4 h-4" />
               <span>Add Event</span>
@@ -559,8 +563,8 @@ const AdminDashboard = () => {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-gray-600">
-              <thead className="bg-gray-50/70 text-xs uppercase font-bold text-gray-500 tracking-wider border-b border-gray-100">
+            <table className="w-full text-left text-sm text-gray-600 dark:text-gray-300">
+              <thead className="bg-gray-50/70 dark:bg-gray-900/50 text-xs uppercase font-bold text-gray-500 dark:text-gray-400 tracking-wider border-b border-gray-100 dark:border-gray-700">
                 <tr>
                   <th className="px-6 py-4">Event</th>
                   <th className="px-6 py-4">Category</th>
@@ -571,54 +575,55 @@ const AdminDashboard = () => {
                   <th className="px-6 py-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-gray-100 dark:divide-gray-700/60">
                 {filteredEvents.length === 0 ? (
                   <tr>
-                    <td colSpan="7" className="text-center py-12 text-gray-400">
+                    <td colSpan="7" className="text-center py-12 text-gray-400 dark:text-gray-500">
                       No events found.
                     </td>
                   </tr>
                 ) : (
                   filteredEvents.map((event) => (
-                    <tr key={event._id} className="hover:bg-gray-50/50 transition-colors">
+                    <tr key={event._id} className="hover:bg-gray-50/50 dark:hover:bg-gray-750 dark:hover:bg-gray-700/30 transition-colors">
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
                           <img
                             src={event.image}
                             alt=""
-                            className="w-12 h-12 rounded-xl object-cover shrink-0 bg-gray-100"
+                            className="w-12 h-12 rounded-xl object-cover shrink-0 bg-gray-100 dark:bg-gray-700"
                           />
                           <div>
-                            <p className="font-bold text-gray-900 line-clamp-1">
+                            <p className="font-bold text-gray-900 dark:text-white line-clamp-1">
                               {event.title}
                             </p>
-                            <p className="text-xs text-gray-400 line-clamp-1">
+                            <p className="text-xs text-gray-400 dark:text-gray-400 line-clamp-1">
                               {event.description}
                             </p>
                           </div>
                         </div>
                       </td>
                       <td className="px-6 py-4">
-                        <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">
+                        <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300">
                           {event.category}
                         </span>
                       </td>
                       <td className="px-6 py-4 text-xs">
-                        <p className="font-semibold text-gray-800">{event.date}</p>
-                        <p className="text-gray-400">{event.time}</p>
+                        <p className="font-semibold text-gray-800 dark:text-gray-200">{event.date}</p>
+                        <p className="text-gray-400 dark:text-gray-400">{event.time}</p>
                       </td>
-                      <td className="px-6 py-4 text-xs text-gray-700 max-w-xs truncate">
+                      <td className="px-6 py-4 text-xs text-gray-700 dark:text-gray-300 max-w-xs truncate">
                         {event.location}
                       </td>
-                      <td className="px-6 py-4 font-bold text-gray-900">
+                      <td className="px-6 py-4 font-bold text-gray-900 dark:text-white">
                         {event.price === 0 ? 'Free' : `₹${event.price}`}
                       </td>
                       <td className="px-6 py-4">
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${event.availableSeats === 0
-                              ? 'bg-red-100 text-red-700'
-                              : 'bg-emerald-100 text-emerald-700'
-                            }`}
+                          className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                            event.availableSeats === 0
+                              ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-400'
+                              : 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400'
+                          }`}
                         >
                           {event.availableSeats}
                         </span>
@@ -627,14 +632,14 @@ const AdminDashboard = () => {
                         <div className="flex items-center justify-end gap-2">
                           <button
                             onClick={() => openEditModal(event)}
-                            className="p-2 rounded-lg text-indigo-600 hover:bg-indigo-50 transition-colors"
+                            className="p-2 rounded-lg text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors"
                             title="Edit Event"
                           >
                             <Edit2 className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => handleDeleteEvent(event._id, event.title)}
-                            className="p-2 rounded-lg text-red-600 hover:bg-red-50 transition-colors"
+                            className="p-2 rounded-lg text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 transition-colors"
                             title="Delete Event"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -652,17 +657,17 @@ const AdminDashboard = () => {
 
       {/* Tab 2: Booking Management */}
       {activeTab === 'bookings' && (
-        <div className="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">
-          <div className="p-6 border-b border-gray-100">
-            <h2 className="text-xl font-bold text-gray-900">Booking Management</h2>
-            <p className="text-xs text-gray-500 mt-0.5">
+        <div className="bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
+          <div className="p-6 border-b border-gray-100 dark:border-gray-700">
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white">Booking Management</h2>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
               Review all reservations, change booking statuses, or cancel tickets
             </p>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-gray-600">
-              <thead className="bg-gray-50/70 text-xs uppercase font-bold text-gray-500 tracking-wider border-b border-gray-100">
+            <table className="w-full text-left text-sm text-gray-600 dark:text-gray-300">
+              <thead className="bg-gray-50/70 dark:bg-gray-900/50 text-xs uppercase font-bold text-gray-500 dark:text-gray-400 tracking-wider border-b border-gray-100 dark:border-gray-700">
                 <tr>
                   <th className="px-6 py-4">Customer</th>
                   <th className="px-6 py-4">Event</th>
@@ -673,10 +678,10 @@ const AdminDashboard = () => {
                   <th className="px-6 py-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-gray-100 dark:divide-gray-700/60">
                 {filteredBookings.length === 0 ? (
                   <tr>
-                    <td colSpan="7" className="text-center py-12 text-gray-400">
+                    <td colSpan="7" className="text-center py-12 text-gray-400 dark:text-gray-500">
                       No bookings found.
                     </td>
                   </tr>
@@ -684,25 +689,25 @@ const AdminDashboard = () => {
                   filteredBookings.map((b) => {
                     const isCancelled = b.status === 'Cancelled';
                     return (
-                      <tr key={b._id} className="hover:bg-gray-50/50 transition-colors">
+                      <tr key={b._id} className="hover:bg-gray-50/50 dark:hover:bg-gray-700/30 transition-colors">
                         <td className="px-6 py-4">
-                          <p className="font-bold text-gray-900">
+                          <p className="font-bold text-gray-900 dark:text-white">
                             {b.user?.name || 'Unknown User'}
                           </p>
-                          <p className="text-xs text-gray-400">
+                          <p className="text-xs text-gray-400 dark:text-gray-400">
                             {b.user?.email || 'N/A'}
                           </p>
                         </td>
-                        <td className="px-6 py-4 font-semibold text-gray-800 max-w-xs truncate">
+                        <td className="px-6 py-4 font-semibold text-gray-800 dark:text-gray-200 max-w-xs truncate">
                           {b.event?.title || 'Event Removed'}
                         </td>
-                        <td className="px-6 py-4 font-bold text-gray-900">
+                        <td className="px-6 py-4 font-bold text-gray-900 dark:text-white">
                           {b.numberOfTickets}
                         </td>
-                        <td className="px-6 py-4 font-bold text-indigo-600">
+                        <td className="px-6 py-4 font-bold text-indigo-600 dark:text-indigo-400">
                           ₹{b.totalAmount}
                         </td>
-                        <td className="px-6 py-4 text-xs text-gray-500">
+                        <td className="px-6 py-4 text-xs text-gray-500 dark:text-gray-400">
                           {b.bookingDate
                             ? new Date(b.bookingDate).toLocaleDateString()
                             : 'N/A'}
@@ -713,20 +718,21 @@ const AdminDashboard = () => {
                             onChange={(e) =>
                               handleUpdateBookingStatus(b._id, e.target.value)
                             }
-                            className={`text-xs font-bold px-2.5 py-1 rounded-full border outline-none cursor-pointer ${isCancelled
-                                ? 'bg-red-50 text-red-700 border-red-200'
-                                : 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                              }`}
+                            className={`text-xs font-bold px-2.5 py-1 rounded-full border outline-none cursor-pointer ${
+                              isCancelled
+                                ? 'bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-400 border-red-200 dark:border-red-800'
+                                : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800'
+                            }`}
                           >
-                            <option value="Confirmed">Confirmed</option>
-                            <option value="Cancelled">Cancelled</option>
+                            <option value="Confirmed" className="dark:bg-gray-900">Confirmed</option>
+                            <option value="Cancelled" className="dark:bg-gray-900">Cancelled</option>
                           </select>
                         </td>
                         <td className="px-6 py-4 text-right">
                           {!isCancelled && (
                             <button
                               onClick={() => handleDeleteBooking(b._id)}
-                              className="px-3 py-1.5 text-xs font-semibold text-red-600 hover:text-white bg-red-50 hover:bg-red-600 rounded-lg transition-colors"
+                              className="px-3 py-1.5 text-xs font-semibold text-red-600 dark:text-red-400 hover:text-white bg-red-50 dark:bg-red-950/50 hover:bg-red-600 dark:hover:bg-red-600 rounded-lg transition-colors"
                               title="Cancel & return seats"
                             >
                               Cancel Booking
@@ -745,17 +751,17 @@ const AdminDashboard = () => {
 
       {/* Tab 3: User Management */}
       {activeTab === 'users' && (
-        <div className="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">
-          <div className="p-6 border-b border-gray-100">
-            <h2 className="text-xl font-bold text-gray-900">User Management</h2>
-            <p className="text-xs text-gray-500 mt-0.5">
+        <div className="bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm overflow-hidden">
+          <div className="p-6 border-b border-gray-100 dark:border-gray-700">
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white">User Management</h2>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
               Overview of all registered users and account management
             </p>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-gray-600">
-              <thead className="bg-gray-50/70 text-xs uppercase font-bold text-gray-500 tracking-wider border-b border-gray-100">
+            <table className="w-full text-left text-sm text-gray-600 dark:text-gray-300">
+              <thead className="bg-gray-50/70 dark:bg-gray-900/50 text-xs uppercase font-bold text-gray-500 dark:text-gray-400 tracking-wider border-b border-gray-100 dark:border-gray-700">
                 <tr>
                   <th className="px-6 py-4">User</th>
                   <th className="px-6 py-4">Email</th>
@@ -764,10 +770,10 @@ const AdminDashboard = () => {
                   <th className="px-6 py-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-gray-100 dark:divide-gray-700/60">
                 {filteredUsers.length === 0 ? (
                   <tr>
-                    <td colSpan="5" className="text-center py-12 text-gray-400">
+                    <td colSpan="5" className="text-center py-12 text-gray-400 dark:text-gray-500">
                       No users found.
                     </td>
                   </tr>
@@ -775,34 +781,35 @@ const AdminDashboard = () => {
                   filteredUsers.map((u) => {
                     const isSelf = u._id === currentAdmin?._id;
                     return (
-                      <tr key={u._id} className="hover:bg-gray-50/50 transition-colors">
+                      <tr key={u._id} className="hover:bg-gray-50/50 dark:hover:bg-gray-700/30 transition-colors">
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs uppercase">
+                            <div className="w-9 h-9 rounded-full bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-400 flex items-center justify-center font-bold text-xs uppercase">
                               {u.name ? u.name.charAt(0) : 'U'}
                             </div>
                             <div>
-                              <p className="font-bold text-gray-900">{u.name}</p>
+                              <p className="font-bold text-gray-900 dark:text-white">{u.name}</p>
                               {isSelf && (
-                                <span className="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded">
+                                <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-1.5 py-0.5 rounded">
                                   You
                                 </span>
                               )}
                             </div>
                           </div>
                         </td>
-                        <td className="px-6 py-4 text-gray-600">{u.email}</td>
+                        <td className="px-6 py-4 text-gray-600 dark:text-gray-300">{u.email}</td>
                         <td className="px-6 py-4">
                           <span
-                            className={`px-2.5 py-1 rounded-full text-xs font-bold uppercase ${u.role === 'admin'
-                                ? 'bg-purple-100 text-purple-700'
-                                : 'bg-gray-100 text-gray-700'
-                              }`}
+                            className={`px-2.5 py-1 rounded-full text-xs font-bold uppercase ${
+                              u.role === 'admin'
+                                ? 'bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300'
+                                : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
+                            }`}
                           >
                             {u.role}
                           </span>
                         </td>
-                        <td className="px-6 py-4 text-xs text-gray-500">
+                        <td className="px-6 py-4 text-xs text-gray-500 dark:text-gray-400">
                           {u.createdAt
                             ? new Date(u.createdAt).toLocaleDateString()
                             : 'N/A'}
@@ -811,7 +818,7 @@ const AdminDashboard = () => {
                           {!isSelf && (
                             <button
                               onClick={() => handleDeleteUser(u._id, u.name)}
-                              className="p-2 rounded-lg text-red-600 hover:bg-red-50 transition-colors"
+                              className="p-2 rounded-lg text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50 transition-colors"
                               title="Delete User"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -830,22 +837,22 @@ const AdminDashboard = () => {
 
       {/* Modal for Create / Edit Event */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-gray-100 overflow-hidden animate-fadeIn">
-            <div className="flex items-center justify-between p-6 border-b border-gray-100">
-              <h3 className="text-xl font-bold text-gray-900">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-gray-800 w-full max-w-2xl rounded-3xl shadow-2xl border border-gray-100 dark:border-gray-700 overflow-hidden animate-fadeIn">
+            <div className="flex items-center justify-between p-6 border-b border-gray-100 dark:border-gray-700">
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                 {isEditing ? 'Edit Event' : 'Create New Event'}
               </h3>
               <button
                 onClick={closeModal}
-                className="p-2 rounded-xl text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+                className="p-2 rounded-xl text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {modalError && (
-              <div className="mx-6 mt-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
+              <div className="mx-6 mt-4 p-3.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-xs flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
                 <span>{modalError}</span>
               </div>
@@ -853,7 +860,7 @@ const AdminDashboard = () => {
 
             <form onSubmit={handleEventSubmit} className="p-6 space-y-4">
               <div>
-                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1">
                   Event Title *
                 </label>
                 <input
@@ -864,13 +871,13 @@ const AdminDashboard = () => {
                     setFormData({ ...formData, title: e.target.value })
                   }
                   placeholder="e.g. AI Innovations World Summit"
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 text-sm outline-none"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-950 text-sm outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1">
                     Category *
                   </label>
                   <select
@@ -878,10 +885,10 @@ const AdminDashboard = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, category: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 text-sm outline-none bg-white"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-950 text-sm outline-none"
                   >
                     {CATEGORIES.map((cat) => (
-                      <option key={cat} value={cat}>
+                      <option key={cat} value={cat} className="dark:bg-gray-900">
                         {cat}
                       </option>
                     ))}
@@ -889,7 +896,7 @@ const AdminDashboard = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1">
                     Location / Venue *
                   </label>
                   <input
@@ -900,14 +907,14 @@ const AdminDashboard = () => {
                       setFormData({ ...formData, location: e.target.value })
                     }
                     placeholder="e.g. San Francisco, CA"
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 text-sm outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-950 text-sm outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1">
                     Date *
                   </label>
                   <input
@@ -917,12 +924,12 @@ const AdminDashboard = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, date: e.target.value })
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 text-sm outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-950 text-sm outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1">
                     Time *
                   </label>
                   <input
@@ -933,14 +940,14 @@ const AdminDashboard = () => {
                       setFormData({ ...formData, time: e.target.value })
                     }
                     placeholder="e.g. 10:00 AM"
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 text-sm outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-950 text-sm outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1">
                     Ticket Price (₹) *
                   </label>
                   <input
@@ -953,12 +960,12 @@ const AdminDashboard = () => {
                       setFormData({ ...formData, price: e.target.value })
                     }
                     placeholder="0 for free"
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 text-sm outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-950 text-sm outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1">
                     Available Seats *
                   </label>
                   <input
@@ -970,13 +977,13 @@ const AdminDashboard = () => {
                       setFormData({ ...formData, availableSeats: e.target.value })
                     }
                     placeholder="e.g. 200"
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 text-sm outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-950 text-sm outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1">
                   Image URL
                 </label>
                 <input
@@ -986,12 +993,12 @@ const AdminDashboard = () => {
                     setFormData({ ...formData, image: e.target.value })
                   }
                   placeholder="https://images.unsplash.com/..."
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 text-sm outline-none"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-950 text-sm outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-1">
                   Description *
                 </label>
                 <textarea
@@ -1002,22 +1009,22 @@ const AdminDashboard = () => {
                     setFormData({ ...formData, description: e.target.value })
                   }
                   placeholder="Comprehensive event details, keynote speakers, agendas, etc..."
-                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 text-sm outline-none"
+                  className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 dark:focus:ring-indigo-950 text-sm outline-none"
                 />
               </div>
 
-              <div className="pt-4 flex items-center justify-end gap-3 border-t border-gray-100">
+              <div className="pt-4 flex items-center justify-end gap-3 border-t border-gray-100 dark:border-gray-700">
                 <button
                   type="button"
                   onClick={closeModal}
-                  className="px-5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-gray-100 transition-colors"
+                  className="px-5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={modalSubmitting}
-                  className="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-200 transition-all disabled:opacity-60"
+                  className="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md shadow-indigo-200 dark:shadow-indigo-950 transition-all disabled:opacity-60"
                 >
                   {modalSubmitting
                     ? 'Saving...'
